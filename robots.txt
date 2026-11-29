@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anming.parallaxs.cn/sitemap.xml

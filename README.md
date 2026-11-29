@@ -1,0 +1,129 @@
+# anming.parallaxs.cn
+
+桉铭 / Anming_cat 的个人主页。原生 HTML + CSS + 一点点 JS，无框架、无构建步骤。
+
+## 结构
+
+```text
+index.html            页面结构与文案
+assets/css/style.css  设计 token、网格、组件、动效
+assets/js/main.js     主题、视差、粒子、进场、光标、复制
+assets/font/          Urbanist（27.8KB）+ Lekton（9.2/9.4KB）+ Material Symbols 子集（5.8KB）
+assets/img/           图标、分享图
+CNAME                 GitHub Pages 自定义域名
+LICENSE               MIT
+```
+
+## 改内容
+
+- **文案**：全部在 `index.html` 里，中文直接改。
+- **作品**：搜 `work__cover`，把占位块换成真实封面：
+
+```html
+<div class="work__cover">
+  <img src="assets/img/work-01.jpg" alt="作品标题 01" width="1280" height="720" loading="lazy" />
+</div>
+```
+
+  想让人点进去，把外层 `<div class="work">` 里的内容包一层
+  `<a class="work__link" href="作品链接" target="_blank" rel="noopener">`。
+- **介绍章节**：搜 `chapter__ph`，把里面的占位三件套（`chapter__ph-label` /
+  `chapter__dots` / `chapter__num`）换成一张图：
+
+```html
+<div class="chapter__ph">
+  <img src="assets/img/story-01.jpg" alt="章节配图" width="1200" height="900" loading="lazy" />
+</div>
+```
+
+  每章的颜色由 `article` 上的 `style="--accent:var(--c2)"` 控制，
+  `--c1`～`--c4` 随便换。要加章节，复制一整段 `<article class="chapter">`
+  即可，`nth-child(even)` 会自动把它镜像到另一边。
+- **02 第二章的网易云播放器**：`index.html` 搜 `chapter__music`。播放器自带
+  流式布局，iframe 直接 `width: 100%` 铺满这一栏，不缩放不裁切，高 360；
+  高度要在 CSS 的 `height` 和 `src` 里的 `height=` 两处一起改（否则会被玩家
+  自己的列表裁掉）。暗色下会压到 0.88 亮度。换歌单改 `src` 里的 `id`。
+- **头像**：`index.html` 里搜 `qlogo`，链接里的 `s=160` / `s=640` 就是尺寸，
+  改成 `s=100` 或 `s=40` 更省流量。
+- **颜色**：只改 `style.css` 第 1 节的 token。亮色在 `:root`，暗色在
+  `[data-theme="dark"]`。四个区块各用一个色，不混用：
+
+```text
+01 关于  --c1  #6b4bff  紫
+02 介绍  --c2  #d81b60  玫红
+03 作品  --c4  #1f6f5c  墨绿
+04 联系  --c3  #e58a00  橙黄
+```
+
+  小号彩色文字会自动往墨色压一点保证可读；背景粒子和最上面的进度条
+  也会跟着当前区块换色。
+- **字体**：英文用 Urbanist（变量字体，latin 27.8KB），等宽部分（编号、日期、
+  SCROLL、页脚）用 Lekton（400/700），中文回落到系统字体（PingFang SC /
+  Microsoft YaHei），图标用 Material Symbols 子集。全部自托管。
+  Urbanist 与 Lekton 均为 SIL OFL，见 `assets/font/OFL-Urbanist.txt` 与
+  `assets/font/OFL-Lekton.txt`。
+
+## 主题
+
+默认跟随系统。页面上没有切换按钮，快捷键：
+
+```text
+T              切换（最稳）
+Ctrl + Alt + T 切换（不会和新标签页冲突）
+Ctrl + T       尽力拦截；但 Chrome / Edge / Firefox 都会优先开新标签页，网页拦不住
+```
+
+选择会被 `localStorage` 记住；没有手动选过时，切换系统主题会跟着变。
+切换时用 View Transitions 做圆形擦除，不支持的浏览器直接瞬切。
+
+## 部署
+
+纯静态，把整个目录丢上去即可。
+
+**GitHub Pages**
+
+1. 推到仓库（根目录就是这个文件夹）。
+2. Settings → Pages → Source 选 `Deploy from a branch`，分支 `main` / 根目录。
+3. `CNAME` 已经写好 `anming.parallaxs.cn`；在域名商处加 CNAME 记录指向
+   `Anming1379.github.io`，再勾选 Enforce HTTPS。
+
+**Cloudflare Pages**
+
+1. 连接同一个仓库，Build command 留空，Build output directory 填 `/`。
+2. 自定义域名填 `anming.parallaxs.cn`，DNS 交给 Cloudflare 自动加记录。
+
+Cloudflare 会忽略 `CNAME` 文件，这是正常的。
+
+## 说明
+
+- 图标：Material Symbols 子集（12 个字形，5.8KB）负责界面图标；
+  QQ / 微信 / GitHub / B站 用**内联品牌 SVG**（不依赖字体，肯定能加载）。
+  联系行颜色取各软件品牌色，在 `:root` 的 `--brand-*` 里改：
+
+```text
+--brand-mail    #7c3aed  邮箱紫
+--brand-qq      #12b7f5  QQ 蓝
+--brand-gh      #181717  GitHub 黑（暗色自动转白）
+--brand-wechat  #07c160  微信绿
+--brand-bili    #fb7299  B站粉
+```
+
+- 所有图标、字体、脚本都在本地，没有任何外部请求。
+  （实测 `fonts.loli.net` 的 `icon_names` 子集是坏的，字体里没有图标字形；
+  官方中国节点 `fonts.gstatic.cn` 正常，子集就是从这里取的。）
+- 页面里所有装饰小方块（导航标志、区块标签、头像角标、章节编号、标签、
+  图片占位角标、页脚、光标）都是**四角星**，图形是 CSS `--star` 里的内联 SVG，
+  用 `mask` 裁出来的，颜色直接沿用原来的 `background`，所以换色不用改图形。
+- 背景粒子用 Canvas 手绘，三层小方块：对齐 46px 网格的 2–3px 细点（纸面纹理）、
+  约 50 颗 2–4px 的中层、约 20 颗 3–6px 的近层。每颗都有各自的明暗呼吸
+  （4–8 秒一轮）和缓慢漂移，滚动速度 5%–14% / 22%–52% / 70%–100% 分层。
+  **不响应鼠标**，只跟滚动和区块颜色。数量按屏幕面积自动增减，
+  标签页切走时暂停。
+- 系统滚动条隐藏（`scrollbar-width: none`），滚动位置靠顶部 2px 进度条指示。
+- 点击页面会在最上层画一个几何涟漪：外扩方框 + 四角短线 + 中心十字，
+  外加 3–5 颗向四周飞散的小方块（方向、距离 40–140px、大小、延迟都随机），
+  整体尺寸每次随机浮动 ±15%，颜色跟随当前区块，约 0.6 秒消失。
+- 鼠标浮到头像上，角标和方框会随机换成玫红 / 橙黄 / 墨绿中的一个，移开复原。
+- 动效全部尊重 `prefers-reduced-motion`（开启后粒子、视差、点击涟漪、自定义光标全部停用）。
+- 触屏设备自动关闭自定义光标和鼠标视差，只保留滚动视差。
+- 代码 MIT 协议；图标字体为 Apache License 2.0（见 `assets/font/LICENSE.txt`），Urbanist 与 Lekton 为 SIL OFL（见 `assets/font/OFL-Urbanist.txt`、`assets/font/OFL-Lekton.txt`）。

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Anming_cat — 桉铭 / 艺术家 · 动画师 · 编曲</title>
+<meta name="description" content="桉铭，Anming_cat。艺术家、动画师、编曲，正在学着画画。作品与联系方式。" />
+<link rel="canonical" href="https://anming.parallaxs.cn/" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="color-scheme" content="light dark" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Anming_cat" />
+<meta property="og:title" content="Anming_cat — 桉铭" />
+<meta property="og:description" content="艺术家、动画师、编曲。作品与联系方式。" />
+<meta property="og:url" content="https://anming.parallaxs.cn/" />
+<meta property="og:image" content="https://anming.parallaxs.cn/assets/img/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Anming_cat 个人主页" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>
+  /* 主题在首帧前确定，避免闪白 */
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('anming.theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0e0c15' : '#ffffff');
+  })();
+</script>
+</head>
+
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<canvas id="bg" class="bg" aria-hidden="true"></canvas>
+  <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand__sq" aria-hidden="true"></span>
+      <span class="brand__txt">ANMING<span class="brand__sep">/</span>CAT</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a class="nav__link" href="#about" data-nav="about"><i>01</i><span>关于</span></a>
+      <a class="nav__link" href="#story" data-nav="story"><i>02</i><span>介绍</span></a>
+      <a class="nav__link" href="#works" data-nav="works"><i>03</i><span>作品</span></a>
+      <a class="nav__link" href="#contact" data-nav="contact"><i>04</i><span>联系</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 01 关于 ------------------------------------------------------------ -->
+  <section class="hero" id="about" aria-labelledby="about-title">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="deco deco--dots"  data-parallax="0.12" data-depth="26"></span>
+      <span class="deco deco--frame" data-parallax="0.24" data-depth="14"></span>
+      <span class="deco deco--cross" data-parallax="0.32" data-depth="36"></span>
+    </div>
+
+    <div class="wrap hero__in">
+      <div class="hero__head">
+        <p class="label"><span class="label__sq" aria-hidden="true"></span>01 — 关于 / ABOUT</p>
+        <figure class="avatar">
+          <img src="https://q1.qlogo.cn/g?b=qq&amp;nk=3865768909&amp;s=160"
+               srcset="https://q1.qlogo.cn/g?b=qq&amp;nk=3865768909&amp;s=160 1x,
+                       https://q1.qlogo.cn/g?b=qq&amp;nk=3865768909&amp;s=640 2x"
+               width="96" height="96" alt="桉铭的头像" decoding="async" />
+          <span class="avatar__sq" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <h1 class="hero__title" id="about-title" data-parallax="-0.045">
+        <span class="hero__cn">桉铭</span>
+        <span class="hero__name" aria-hidden="true">
+          <span class="mask"><span class="mask__in">ANMING</span></span>
+          <span class="mask"><span class="mask__in mask__in--ghost">_CAT</span></span>
+        </span>
+        <span class="sr-only">Anming_cat</span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__lead">
+          艺术家、动画师、编曲。<br />
+          不会写代码，正在学着把线画得<b>更准</b>一点。
+        </p>
+        <dl class="spec">
+          <div class="spec__row"><dt><i class="icon icon--cake" aria-hidden="true"></i>生日 / BORN</dt><dd>2009.06.06</dd></div>
+          <div class="spec__row"><dt><i class="icon icon--palette" aria-hidden="true"></i>身份 / ROLE</dt><dd>艺术创作者</dd></div>
+          <div class="spec__row"><dt><i class="icon icon--brush" aria-hidden="true"></i>状态 / NOW</dt><dd><span class="live" aria-hidden="true"></span>绘画学习中</dd></div>
+          <div class="spec__row"><dt><i class="icon icon--loc" aria-hidden="true"></i>坐标 / BASE</dt><dd>中国</dd></div>
+        </dl>
+      </div>
+
+      <ul class="roles" role="list" data-reveal style="--d:120ms">
+        <li><i class="icon icon--palette" aria-hidden="true"></i>艺术家</li>
+        <li><i class="icon icon--anim" aria-hidden="true"></i>动画师</li>
+        <li><i class="icon icon--music" aria-hidden="true"></i>编曲</li>
+      </ul>
+    </div>
+
+    <a class="scroll-hint" href="#story" aria-label="向下滚动到介绍">
+      <span>SCROLL</span>
+      <i class="icon icon--down" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- 02 介绍 ------------------------------------------------------------ -->
+  <section class="section story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" id="story-title">介绍<em>STORY</em></h2>
+        <span class="sec-note">03 CHAPTERS</span>
+      </header>
+
+      <div class="story__list">
+        <article class="chapter" data-reveal>
+          <div class="chapter__text">
+            <p class="chapter__mark">01 / 起点</p>
+            <h3 class="chapter__title">先学会把看到的东西<br /><span class="hl">画下来</span></h3>
+            <p class="chapter__p">最早只是想把眼前的东西记下来。纸、笔、一个下午，画不好就重来。</p>
+            <p class="chapter__p">后来开始对“动起来”着迷——一张画只有一瞬，连起来才有时间。</p>
+            <ul class="chapter__tags" role="list">
+              <li>绘画</li>
+              <li>观察</li>
+            </ul>
+          </div>
+          <figure class="chapter__fig">
+            <div class="chapter__ph">
+              <span class="chapter__ph-label">4:3 — 图片占位</span>
+              <span class="chapter__dots" aria-hidden="true"></span>
+              <span class="chapter__num" aria-hidden="true">01</span>
+            </div>
+            <figcaption class="chapter__cap">图注占位 / 换成你的画、截图或照片</figcaption>
+          </figure>
+        </article>
+
+        <article class="chapter" data-reveal>
+          <div class="chapter__text">
+            <p class="chapter__mark">02 / 现在</p>
+            <h3 class="chapter__title">三件事，<br /><span class="hl">其实是同一件事</span></h3>
+            <p class="chapter__p">现在做视觉、动画和编曲。看起来离得很远，其实都在处理节奏。</p>
+            <p class="chapter__p">画面的呼吸、动作的停顿、声音的留白，说的都是同一件事。</p>
+            <ul class="chapter__tags" role="list">
+              <li>视觉</li>
+              <li>动画</li>
+              <li>编曲</li>
+            </ul>
+          </div>
+          <figure class="chapter__fig">
+            <div class="chapter__music">
+              <iframe
+                title="网易云音乐歌单"
+                loading="lazy"
+                scrolling="no"
+                frameborder="no"
+                border="0"
+                marginwidth="0"
+                marginheight="0"
+                width="600"
+                height="430"
+                src="https://music.163.com/outchain/player?type=0&amp;id=18124367420&amp;auto=0&amp;height=360"
+              ></iframe>
+            </div>
+            <figcaption class="chapter__cap">歌单 / 写东西时在听，按播放</figcaption>
+          </figure>
+        </article>
+
+        <article class="chapter" data-reveal>
+          <div class="chapter__text">
+            <p class="chapter__mark">03 / 正在学</p>
+            <h3 class="chapter__title">把线画准，<br /><span class="hl">把话说清楚</span></h3>
+            <p class="chapter__p">最近在补素描和人体结构，也试着把想法讲得直白一点。</p>
+            <p class="chapter__p">不写代码，但这个页面是一行一行看明白之后才放上去的。</p>
+            <ul class="chapter__tags" role="list">
+              <li>素描</li>
+              <li>结构</li>
+            </ul>
+          </div>
+          <figure class="chapter__fig">
+            <div class="chapter__ph">
+              <span class="chapter__ph-label">4:3 — 图片占位</span>
+              <span class="chapter__dots" aria-hidden="true"></span>
+              <span class="chapter__num" aria-hidden="true">03</span>
+            </div>
+            <figcaption class="chapter__cap">图注占位 / 换成你的手稿</figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 作品 ------------------------------------------------------------ -->
+  <section class="section works" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title" id="works-title">作品<em>WORKS</em></h2>
+        <span class="sec-note">04 / 2024—2026</span>
+      </header>
+
+      <ul class="works-grid" role="list">
+        <li class="work" data-reveal>
+          <div class="work__cover">
+            <span class="work__mark">01</span>
+            <span class="work__ph">16:9 — 封面占位</span>
+            <span class="work__dots" aria-hidden="true"></span>
+          </div>
+          <div class="work__info">
+            <span class="work__row">
+              <span class="work__year">2026</span>
+              <i class="icon icon--out work__arrow" aria-hidden="true"></i>
+            </span>
+            <span class="work__title">作品标题 01</span>
+            <span class="work__desc">一句话介绍占位，之后替换成真实的说明。</span>
+          </div>
+        </li>
+
+        <li class="work" data-reveal style="--d:90ms">
+          <div class="work__cover">
+            <span class="work__mark">02</span>
+            <span class="work__ph">16:9 — 封面占位</span>
+            <span class="work__dots" aria-hidden="true"></span>
+          </div>
+          <div class="work__info">
+            <span class="work__row">
+              <span class="work__year">2026</span>
+              <i class="icon icon--out work__arrow" aria-hidden="true"></i>
+            </span>
+            <span class="work__title">作品标题 02</span>
+            <span class="work__desc">一句话介绍占位，之后替换成真实的说明。</span>
+          </div>
+        </li>
+
+        <li class="work" data-reveal style="--d:180ms">
+          <div class="work__cover">
+            <span class="work__mark">03</span>
+            <span class="work__ph">16:9 — 封面占位</span>
+            <span class="work__dots" aria-hidden="true"></span>
+          </div>
+          <div class="work__info">
+            <span class="work__row">
+              <span class="work__year">2025</span>
+              <i class="icon icon--out work__arrow" aria-hidden="true"></i>
+            </span>
+            <span class="work__title">作品标题 03</span>
+            <span class="work__desc">一句话介绍占位，之后替换成真实的说明。</span>
+          </div>
+        </li>
+
+        <li class="work" data-reveal style="--d:270ms">
+          <div class="work__cover">
+            <span class="work__mark">04</span>
+            <span class="work__ph">16:9 — 封面占位</span>
+            <span class="work__dots" aria-hidden="true"></span>
+          </div>
+          <div class="work__info">
+            <span class="work__row">
+              <span class="work__year">2024</span>
+              <i class="icon icon--out work__arrow" aria-hidden="true"></i>
+            </span>
+            <span class="work__title">作品标题 04</span>
+            <span class="work__desc">一句话介绍占位，之后替换成真实的说明。</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 联系 ------------------------------------------------------------ -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title" id="contact-title">联系<em>CONTACT</em></h2>
+        <span class="sec-note">OPEN FOR WORK</span>
+      </header>
+
+      <p class="cta" data-reveal>一起做点<em>什么</em>。</p>
+      <a class="mail" href="mailto:lyric_x@outlook.com" data-reveal style="--d:80ms">lyric_x@outlook.com</a>
+
+      <ul class="links" role="list" data-reveal style="--d:140ms">
+        <li>
+          <a class="links__row" href="mailto:lyric_x@outlook.com">
+            <span class="links__k"><i class="icon icon--mail" aria-hidden="true"></i>邮箱 / MAIL</span>
+            <span class="links__v">lyric_x@outlook.com</span>
+            <i class="icon icon--out links__i" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="links__row" href="https://qm.qq.com/cgi-bin/qm/qr?k=VZnFQPpMyaP8kRjGVMHIA4ybSlIwV2wF" target="_blank" rel="noopener">
+            <span class="links__k"><svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.395 15.035a39.548 39.548 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a38.97 38.97 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673zM12.662 4.846c.039-1.052.659-1.878 1.385-1.846s1.281.912 1.242 1.964c-.039 1.051-.659 1.878-1.385 1.846s-1.282-.912-1.242-1.964zM9.954 3c.725-.033 1.345.794 1.384 1.846.04 1.052-.517 1.931-1.242 1.963-.726.033-1.346-.794-1.385-1.845C8.672 3.912 9.228 3.033 9.954 3zM7.421 8.294c.194-.43 2.147-.908 4.566-.908h.026c2.418 0 4.372.479 4.566.908a.14.14 0 0 1 .014.061c0 .031-.01.059-.026.083-.163.238-2.333 1.416-4.553 1.416h-.026c-2.221 0-4.39-1.178-4.553-1.416a.136.136 0 0 1-.014-.144zm10.422 8.622c-.22 3.676-2.403 5.987-5.774 6.021h-.137c-3.37-.033-5.554-2.345-5.773-6.021-.081-1.35.001-2.496.147-3.43.318.063.638.122.958.176v3.506s1.658.334 3.318.103v-3.225c.488.027.96.04 1.406.034h.025c1.678.021 3.714-.204 5.683-.594.146.934.227 2.08.147 3.43zM10.48 5.804c.313-.041.542-.409.508-.825-.033-.415-.314-.72-.629-.679-.313.04-.541.409-.508.824.034.417.315.72.629.68zM14.479 5.156c.078.037.221.042.289-.146.035-.095.025-.165-.009-.214-.023-.033-.133-.118-.371-.176-.904-.22-1.341.384-1.405.499-.04.072-.012.176.056.227.067.051.139.037.179-.006.58-.628 1.21-.208 1.261-.184z"/></svg>QQ</span>
+            <span class="links__v">3865768909</span>
+            <i class="icon icon--out links__i" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <div class="links__row links__row--static">
+            <span class="links__k"><svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg>微信 / WECHAT</span>
+            <span class="links__v">Anming1379</span>
+            <button class="copy" type="button" data-copy="Anming1379" aria-label="复制微信号 Anming1379">
+              <span class="copy__t">复制</span>
+              <i class="icon icon--copy" aria-hidden="true"></i>
+            </button>
+          </div>
+        </li>
+        <li>
+          <a class="links__row" href="https://github.com/Anming1379" target="_blank" rel="noopener">
+            <span class="links__k"><svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GITHUB</span>
+            <span class="links__v">github.com/Anming1379</span>
+            <i class="icon icon--out links__i" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="links__row" href="https://space.bilibili.com/3546716741569004" target="_blank" rel="noopener">
+            <span class="links__k"><svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>BILIBILI</span>
+            <span class="links__v">space.bilibili.com/3546716741569004</span>
+            <i class="icon icon--out links__i" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© 2026 Anming_cat</span>
+    <span class="foot__mid"><a href="LICENSE" target="_blank" rel="noopener">MIT License</a><span aria-hidden="true">/</span>用 HTML 手写</span>
+    <a class="foot__top" href="#top">回到顶部<i class="icon icon--up" aria-hidden="true"></i></a>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
