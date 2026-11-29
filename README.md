@@ -1,4 +1,4 @@
-# anming.parallaxs.cn
+# anming.parallaxis.cn
 
 桉铭 / Anming_cat 的个人主页。原生 HTML + CSS + 一点点 JS，无框架、无构建步骤。
 
@@ -141,13 +141,13 @@ Ctrl + Alt + T 切换（带圆形擦除的中心在左上角）
 
 1. 推到仓库（根目录就是这个文件夹）。
 2. Settings → Pages → Source 选 `Deploy from a branch`，分支 `main` / 根目录。
-3. `CNAME` 已经写好 `anming.parallaxs.cn`；在域名商处加 CNAME 记录指向
+3. `CNAME` 已经写好 `anming.parallaxis.cn`；在域名商处加 CNAME 记录指向
    `Anming1379.github.io`，再勾选 Enforce HTTPS。
 
 **Cloudflare Pages**
 
 1. 连接同一个仓库，Build command 留空，Build output directory 填 `/`。
-2. 自定义域名填 `anming.parallaxs.cn`，DNS 交给 Cloudflare 自动加记录。
+2. 自定义域名填 `anming.parallaxis.cn`，DNS 交给 Cloudflare 自动加记录。
 
 Cloudflare 会忽略 `CNAME` 文件，这是正常的。
 
