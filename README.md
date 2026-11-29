@@ -184,5 +184,7 @@ Cloudflare 会忽略 `CNAME` 文件，这是正常的。
 - 动效全部尊重 `prefers-reduced-motion`（开启后粒子、视差、点击涟漪、自定义光标全部停用）。
 - 触屏设备自动关闭自定义光标和鼠标视差，只保留滚动视差。
 - 自定义光标的星星在指针离开窗口、窗口失焦、标签页切走时会淡出（`.is-away`），
-  别让它僵在屏幕边上。
+  别让它僵在屏幕边上；指针移进网易云那个 iframe 也一样收起来——父页面收不到
+  iframe 里的 pointermove，不收就会卡在 iframe 边上（靠 `relatedTarget` 为空的
+  `pointerout` 判断）。
 - 代码 MIT 协议；图标字体为 Apache License 2.0（见 `assets/font/LICENSE.txt`），Urbanist 与 Lekton 为 SIL OFL（见 `assets/font/OFL-Urbanist.txt`、`assets/font/OFL-Lekton.txt`）。

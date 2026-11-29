@@ -359,6 +359,7 @@
     }
 
     window.addEventListener('pointermove', function (e) {
+      showStar();
       tx = e.clientX;
       ty = e.clientY;
       if (!primed) {
@@ -390,6 +391,17 @@
       if (document.visibilityState === 'hidden') hideStar();
       else showStar();
     });
+
+    /* 指针进到 iframe（网易云播放器）里以后，父页面收不到 pointermove，
+       星星会僵在 iframe 边上。进 iframe 和出窗口一样，都会来一次
+       relatedTarget 为空的 pointerout，用它把星星收起来 */
+    document.addEventListener('pointerout', function (e) {
+      if (!e.relatedTarget) hideStar();
+    }, true);
+    /* 有的浏览器会直接给 iframe 元素发 pointerover，也收一下 */
+    document.addEventListener('pointerover', function (e) {
+      if (e.target && e.target.tagName === 'IFRAME') hideStar();
+    }, true);
   }
 
   /* ---------------------------------------------------------------------
