@@ -28,9 +28,7 @@
     KeyB: 7, KeyH: 8, KeyN: 9, KeyJ: 10, KeyM: 11,
     Comma: 12, KeyL: 13, Period: 14, Semicolon: 15, Slash: 16,
     KeyQ: 12, Digit2: 13, KeyW: 14, Digit3: 15, KeyE: 16, KeyR: 17, Digit5: 18,
-    KeyT: 19, Digit6: 20, KeyY: 21, Digit7: 22, KeyU: 23, KeyI: 24, Digit9: 25,
-    KeyO: 26, Digit0: 27, KeyP: 28, BracketLeft: 29, Equal: 30, BracketRight: 31,
-    Backslash: 33
+    KeyT: 19, Digit6: 20, KeyY: 21, Digit7: 22, KeyU: 23
   };
 
   var state = {
@@ -55,7 +53,7 @@
 
   /* --------------------------------------------------------------- 键盘绘制 */
   function build() {
-    var total = 21;
+    var total = 14;
     var w = 100 / total;
     var html = '';
     var blacks = [];
@@ -63,7 +61,7 @@
     var oct;
     var k;
 
-    for (oct = 0; oct < 3; oct++) {
+    for (oct = 0; oct < 2; oct++) {
       for (k = 0; k < 7; k++) {
         var semi = WHITE[k];
         var note = midiOf(oct * 12 + semi);
@@ -94,7 +92,7 @@
     }
 
     if (rangeEl) {
-      rangeEl.textContent = 'C' + state.base + ' - B' + (state.base + 2);
+      rangeEl.textContent = 'C' + state.base + ' - B' + (state.base + 1);
     }
   }
 
@@ -203,8 +201,8 @@
     var t = ctx.currentTime;
     try {
       v.gain.gain.cancelScheduledValues(t);
-      v.gain.gain.setTargetAtTime(0.0001, t, 0.06);
-      v.src.stop(t + 0.34);
+      v.gain.gain.setTargetAtTime(0.0001, t, 0.24);
+      v.src.stop(t + 2.4);
     } catch (e) {}
   }
 

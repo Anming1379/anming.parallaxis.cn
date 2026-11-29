@@ -66,8 +66,9 @@ LICENSE               MIT
 ```text
 音色        assets/piano/C3.ogg、C4、C5、C6 四个采样
 移调        其余音按最近的 C 用 playbackRate 变调，不额外占体积
-显示        三个八度（21 白键 + 15 黑键），默认 C4，范围 0–7 八度
-键位        Z X C V B N M / S D G H J 是低八度；Q 2 W 3 E R 5 T 6 Y 7 U I 9 O 0 P [ = ] \ 往高走
+显示        一次两个八度（14 白键 + 10 黑键），默认 C4–B5，八度可 0–7
+键位        Z X C V B N M / S D G H J 是低八度；Q 2 W 3 E R 5 T 6 Y 7 U 是高八度
+开合        从右边书签里横向推开 / 收起，不再是从底部弹出来的浮窗
 踏板        按住空格或 Shift 延音，也可以点 SUSTAIN 锁定
 换八度      控件上的 - / +，或 Ctrl + ← →、Ctrl + ↑ ↓、Shift + ← →
 关闭        Esc、右上角 ×，或再点一次书签
@@ -75,7 +76,8 @@ LICENSE               MIT
 
   换音色：往 `assets/piano/` 里放新的 `C3.ogg` 等同名文件即可（保持文件名），
   或者改 `piano.js` 顶部的 `SAMPLE_NOTES` / `SAMPLE_FILES` 两张表。
-  音量、混响在 `ensureCtx()` 里（`master.gain` 和 `wet.gain`）。
+  音量、混响在 `ensureCtx()` 里（`master.gain` 和 `wet.gain`）；
+  松键的余音在 `releaseVoice()` 里（`setTargetAtTime` 的时间常数 0.24）。
 - **可点击的高亮文字**：给 `<a>` 加 `class="hl-link"`，默认取区块色做
   文字 + 下半截一道荧光笔，悬停整块点亮并出现右上箭头：
 
