@@ -8,10 +8,11 @@
 index.html            页面结构与文案
 assets/css/style.css  设计 token、网格、组件、动效
 assets/js/main.js     主题、视差、粒子、进场、光标、复制
-assets/js/piano.js    右边的钢琴书签 + 浮动键盘
-assets/piano/         C3 / C4 / C5 / C6 四个 ogg 采样（共约 0.7MB，打开钢琴时才加载）
+assets/js/piano.js    右边的钢琴书签 + 抽屉键盘（含采样缓存）
+assets/piano/         C3 - C7 五个 ogg 采样（约 0.9MB，首次打开时下载并缓存）
 assets/font/          Urbanist（27.8KB）+ Lekton（9.2/9.4KB）+ Material Symbols 子集（5.8KB）
 assets/img/           图标、分享图
+favicon.ico           /favicon.ico 兜底（部分浏览器 / 爬虫直接要这个）
 CNAME                 GitHub Pages 自定义域名
 LICENSE               MIT
 ```
@@ -60,22 +61,29 @@ LICENSE               MIT
   流式布局，iframe 直接 `width: 100%` 铺满这一栏，不缩放不裁切，高 360；
   高度要在 CSS 的 `height` 和 `src` 里的 `height=` 两处一起改（否则会被玩家
   自己的列表裁掉）。暗色下会压到 0.88 亮度。换歌单改 `src` 里的 `id`。
-- **钢琴**：屏幕右边那个竖着的小书签，点了会从底部浮出键盘（`index.html` 搜
-  `piano-tab`）。整套逻辑在 `assets/js/piano.js`：
+- **钢琴**：屏幕右边那个竖着的小书签，点了横向拉出键盘（`index.html` 搜
+  `piano-tab`）。书签和键盘装在同一个 `.piano-dock` 里，是这个抽屉的把手，
+  所以两者是一起滑动的，而不是键盘从别处飞出来。整套逻辑在
+  `assets/js/piano.js`：
 
 ```text
-音色        assets/piano/C3.ogg、C4、C5、C6 四个采样
+音色        assets/piano/C3.ogg ... C7.ogg 五个采样
 移调        其余音按最近的 C 用 playbackRate 变调，不额外占体积
-显示        一次两个八度（14 白键 + 10 黑键），默认 C4–B5，八度可 0–7
-键位        Z X C V B N M / S D G H J 是低八度；Q 2 W 3 E R 5 T 6 Y 7 U 是高八度
-开合        从右边书签里横向推开 / 收起，不再是从底部弹出来的浮窗
+显示        一次两个八度（14 白键 + 10 黑键），窗口默认 C4–B5，可 0–7
+键位        绝对映射：Z 永远是 C4，跟当前窗口无关，看不见的键照样发声
+            下排 Z S X D C V G B H N J M , L . ; /  →  C4 - E5
+            上排 Q 2 W 3 E R 5 T 6 Y 7 U I 9 O 0 P  →  C5 - E6，再接 [ = ] \ 到 A6
+开合        dock 整体横向滑出 / 收回，书签贴在键盘左沿一起走
 踏板        按住空格或 Shift 延音，也可以点 SUSTAIN 锁定
-换八度      控件上的 - / +，或 Ctrl + ← →、Ctrl + ↑ ↓、Shift + ← →
-关闭        Esc、右上角 ×，或再点一次书签
+换八度      - / +、Ctrl + ← →、Ctrl + ↑ ↓、Shift + ← → 只移动窗口，不改键位
+缓存        首次打开下载并写进 Cache Storage（anming-piano-v1），之后走缓存；
+            缓存解不开就删掉那一份静默重下，不会卡住
+关闭        Esc、×，或再点一次书签
 ```
 
-  换音色：往 `assets/piano/` 里放新的 `C3.ogg` 等同名文件即可（保持文件名），
-  或者改 `piano.js` 顶部的 `SAMPLE_NOTES` / `SAMPLE_FILES` 两张表。
+  换音色：往 `assets/piano/` 里放新的 `C?.ogg` 即可，或者改 `piano.js` 顶部的
+  `SAMPLE_NOTES` / `SAMPLE_FILES` 两张表（键是 MIDI 号，值是文件名）。
+  `CACHE_NAME` 一改就等于整批重新下载。
   音量、混响在 `ensureCtx()` 里（`master.gain` 和 `wet.gain`）；
   松键的余音在 `releaseVoice()` 里（`setTargetAtTime` 的时间常数 0.24）。
 - **可点击的高亮文字**：给 `<a>` 加 `class="hl-link"`，默认取区块色做

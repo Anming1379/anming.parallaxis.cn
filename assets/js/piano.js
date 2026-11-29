@@ -1,34 +1,42 @@
 /* ---------------------------------------------------------------------------
-   钢琴：屏幕右边的书签到浮动键盘
-   - 音色只有 C3 / C4 / C5 / C6 四个采样，其余音按最近的 C 用 playbackRate 移调
-   - 键位与踏板照搬 ATTM 的 PianoKeyMap：下排 Z-M，上排 Q-P，空格 / Shift 延音
+   钢琴：屏幕右边的书签 + 抽屉键盘
+   - 书签和键盘是一个整体，一起从右边滑出来（书签是抽屉的把手）
+   - 电脑键盘绝对映射：Z 永远 = C4（MIDI 60），和当前显示的八度无关
+   - 音色 C3 / C4 / C5 / C6 / C7，其余音按最近的 C 用 playbackRate 移调
+   - 采样用 Cache API 缓存，坏掉或丢了才静默重下
    --------------------------------------------------------------------------- */
 (function () {
   'use strict';
 
   var root = document.documentElement;
+  var dock = document.getElementById('piano-dock');
   var tab = document.getElementById('piano-tab');
   var panel = document.getElementById('piano-panel');
-  if (!tab || !panel) return;
+  if (!dock || !tab || !panel) return;
 
   var keysEl = document.getElementById('piano-keys');
   var rangeEl = document.getElementById('piano-range');
   var pedalBtn = document.getElementById('piano-pedal');
   var closeBtn = document.getElementById('piano-close');
-  var hintEl = panel.querySelector('.piano__hint');
-  var hintDefault = hintEl ? hintEl.textContent : '';
 
   var WHITE = [0, 2, 4, 5, 7, 9, 11];
   var BLACK = { 0: 1, 2: 3, 5: 6, 7: 8, 9: 10 };
-  var SAMPLE_NOTES = [48, 60, 72, 84];
-  var SAMPLE_FILES = { 48: 'C3', 60: 'C4', 72: 'C5', 84: 'C6' };
+  var SAMPLE_NOTES = [48, 60, 72, 84, 96];
+  var SAMPLE_FILES = { 48: 'C3', 60: 'C4', 72: 'C5', 84: 'C6', 96: 'C7' };
+  var CACHE_NAME = 'anming-piano-v1';
 
+  /* Z 永远是 C4：电脑键盘和声音是绝对对应的 */
+  var ABS_BASE = 60;
+
+  /* 键位照搬 ATTM：下排 Z-M 一个八度，上排 Q-P 继续往上 */
   var KEYMAP = {
     KeyZ: 0, KeyS: 1, KeyX: 2, KeyD: 3, KeyC: 4, KeyV: 5, KeyG: 6,
     KeyB: 7, KeyH: 8, KeyN: 9, KeyJ: 10, KeyM: 11,
     Comma: 12, KeyL: 13, Period: 14, Semicolon: 15, Slash: 16,
     KeyQ: 12, Digit2: 13, KeyW: 14, Digit3: 15, KeyE: 16, KeyR: 17, Digit5: 18,
-    KeyT: 19, Digit6: 20, KeyY: 21, Digit7: 22, KeyU: 23
+    KeyT: 19, Digit6: 20, KeyY: 21, Digit7: 22, KeyU: 23, KeyI: 24, Digit9: 25,
+    KeyO: 26, Digit0: 27, KeyP: 28, BracketLeft: 29, Equal: 30, BracketRight: 31,
+    Backslash: 33
   };
 
   var state = {
@@ -49,6 +57,7 @@
     pointers: {}
   };
 
+  /* 当前窗口里的音高（只用于画键盘） */
   function midiOf(offset) { return (state.base + 1) * 12 + offset; }
 
   /* --------------------------------------------------------------- 键盘绘制 */
@@ -145,52 +154,97 @@
     return ctx;
   }
 
+  /* ------------------------------------------------------- 采样：缓存 + 自愈 */
+  function sampleUrl(note) {
+    return 'assets/piano/' + SAMPLE_FILES[note] + '.ogg';
+  }
+
+  function fetchResponse(url) {
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res;
+    });
+  }
+
+  function decodeResponse(ctx, res) {
+    return res.arrayBuffer().then(function (buf) {
+      return new Promise(function (ok, fail) {
+        ctx.decodeAudioData(buf, ok, fail);
+      });
+    });
+  }
+
+  function readSample(url) {
+    if (typeof caches === 'undefined') {
+      return fetchResponse(url).then(function (res) {
+        return { res: res, cache: null, cached: false };
+      });
+    }
+    return caches.open(CACHE_NAME).then(function (cache) {
+      return cache.match(url).then(function (hit) {
+        if (hit) return { res: hit, cache: cache, cached: true };
+        return fetchResponse(url).then(function (res) {
+          var copy = res.clone();
+          cache.put(url, copy).catch(function () {});
+          return { res: res, cache: cache, cached: false };
+        });
+      });
+    });
+  }
+
+  function loadOne(ctx, note) {
+    var url = sampleUrl(note);
+    return readSample(url).then(function (got) {
+      return decodeResponse(ctx, got.res).catch(function (err) {
+        if (!got.cached || !got.cache) throw err;
+        /* 缓存里的那份解不开：删掉，静默重下一份 */
+        return got.cache.delete(url).then(function () {
+          return fetchResponse(url);
+        }).then(function (res) {
+          var copy = res.clone();
+          got.cache.put(url, copy).catch(function () {});
+          return decodeResponse(ctx, res);
+        });
+      });
+    });
+  }
+
   function loadSamples() {
     if (state.ready || state.loading) return;
     var ctx = ensureCtx();
     if (!ctx) return;
 
     state.loading = true;
-    if (hintEl) hintEl.textContent = '正在加载音色...';
-
     var done = 0;
+    var okCount = 0;
+
     function finish(ok) {
       done++;
+      if (ok) okCount++;
       if (done < SAMPLE_NOTES.length) return;
       state.loading = false;
-      state.ready = ok;
-      if (hintEl) {
-        hintEl.textContent = ok ? hintDefault : '音色加载失败，检查 assets/piano';
-      }
+      state.ready = okCount > 0;
     }
 
     for (var i = 0; i < SAMPLE_NOTES.length; i++) {
       (function (note) {
-        fetch('assets/piano/' + SAMPLE_FILES[note] + '.ogg')
-          .then(function (r) {
-            if (!r.ok) throw new Error('http');
-            return r.arrayBuffer();
-          })
-          .then(function (buf) {
-            return new Promise(function (res, rej) {
-              ctx.decodeAudioData(buf, res, rej);
-            });
-          })
-          .then(function (audio) {
-            state.buffers[note] = audio;
-            finish(true);
-          })
-          .catch(function () { finish(false); });
+        loadOne(ctx, note).then(function (audio) {
+          state.buffers[note] = audio;
+          finish(true);
+        }).catch(function () { finish(false); });
       }(SAMPLE_NOTES[i]));
     }
   }
 
-  function nearestSample(note) {
-    var best = SAMPLE_NOTES[0];
-    var bestD = Math.abs(note - best);
-    for (var i = 1; i < SAMPLE_NOTES.length; i++) {
-      var d = Math.abs(note - SAMPLE_NOTES[i]);
-      if (d < bestD) { best = SAMPLE_NOTES[i]; bestD = d; }
+  /* 只在已经加载好的采样里挑最近的 C */
+  function pickSample(note) {
+    var best = null;
+    var bestD = Infinity;
+    for (var i = 0; i < SAMPLE_NOTES.length; i++) {
+      var n = SAMPLE_NOTES[i];
+      if (!state.buffers[n]) continue;
+      var d = Math.abs(note - n);
+      if (d < bestD) { bestD = d; best = n; }
     }
     return best;
   }
@@ -213,12 +267,11 @@
     if (state.voices[note]) releaseVoice(state.voices[note]);
     delete state.sustain[note];
 
-    var base = nearestSample(note);
-    var buf = state.buffers[base];
-    if (!buf) return;
+    var base = pickSample(note);
+    if (base == null) return;
 
     var src = ctx.createBufferSource();
-    src.buffer = buf;
+    src.buffer = state.buffers[base];
     src.playbackRate.value = Math.pow(2, (note - base) / 12);
 
     var g = ctx.createGain();
@@ -281,7 +334,6 @@
   function changeOctave(dir) {
     var next = state.base + dir;
     if (next < 0 || next > 7) return;
-    releaseAll();
     state.base = next;
     build();
   }
@@ -289,13 +341,11 @@
   function openPanel() {
     if (state.open) return;
     state.open = true;
-    panel.hidden = false;
-    tab.classList.add('is-open');
+    dock.classList.add('is-open');
     tab.setAttribute('aria-expanded', 'true');
     root.setAttribute('data-piano', 'open');
     ensureCtx();
     loadSamples();
-    window.requestAnimationFrame(function () { panel.classList.add('is-open'); });
   }
 
   function closePanel() {
@@ -307,13 +357,9 @@
     state.pedalKeys.ShiftLeft = false;
     state.pedalKeys.ShiftRight = false;
     setPedal(false);
-    tab.classList.remove('is-open');
+    dock.classList.remove('is-open');
     tab.setAttribute('aria-expanded', 'false');
     root.removeAttribute('data-piano');
-    panel.classList.remove('is-open');
-    window.setTimeout(function () {
-      if (!state.open) panel.hidden = true;
-    }, 340);
   }
 
   /* ----------------------------------------------------------------- 键盘 */
@@ -359,7 +405,7 @@
     e.preventDefault();
     if (e.repeat || state.held[e.code] != null) return;
 
-    var note = midiOf(off);
+    var note = ABS_BASE + off;
     state.held[e.code] = note;
     if (state.els[note]) state.els[note].classList.add('is-down');
     noteOn(note);

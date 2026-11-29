@@ -416,29 +416,30 @@
   </div>
 </footer>
 
-<!-- 钢琴 / 屏幕右边的书签 + 浮动键盘 ------------------------------------ -->
-<button class="piano-tab" id="piano-tab" type="button" aria-expanded="false" aria-controls="piano-panel">
-  <span class="piano-tab__star" aria-hidden="true"></span>
-  <span class="piano-tab__txt">Piano</span>
-</button>
+<!-- 钢琴 / 屏幕右边的书签 + 抽屉键盘 ------------------------------------ -->
+<div class="piano-dock" id="piano-dock">
+  <button class="piano-tab" id="piano-tab" type="button" aria-expanded="false" aria-controls="piano-panel">
+    <span class="piano-tab__star" aria-hidden="true"></span>
+    <span class="piano-tab__txt">Piano</span>
+  </button>
 
-<div class="piano" id="piano-panel" role="dialog" aria-label="钢琴键盘" hidden>
-  <div class="piano__bar">
-    <span class="piano__tag">
-      <span class="piano__tag-sq" aria-hidden="true"></span>钢琴<em>PIANO</em>
-    </span>
-    <div class="piano__tools">
-      <button class="piano__btn" type="button" data-oct="-1" aria-label="降一个八度">-</button>
-      <span class="piano__range" id="piano-range">C4 – B5</span>
-      <button class="piano__btn" type="button" data-oct="1" aria-label="升一个八度">+</button>
-      <button class="piano__pedal" id="piano-pedal" type="button" aria-pressed="false">Sustain</button>
-      <button class="piano__close" id="piano-close" type="button" aria-label="关闭钢琴">×</button>
+  <div class="piano" id="piano-panel" role="dialog" aria-label="钢琴键盘">
+    <div class="piano__bar">
+      <span class="piano__tag">
+        <span class="piano__tag-sq" aria-hidden="true"></span>钢琴<em>PIANO</em>
+      </span>
+      <div class="piano__tools">
+        <button class="piano__btn" type="button" data-oct="-1" aria-label="降一个八度">-</button>
+        <span class="piano__range" id="piano-range">C4 – B5</span>
+        <button class="piano__btn" type="button" data-oct="1" aria-label="升一个八度">+</button>
+        <button class="piano__pedal" id="piano-pedal" type="button" aria-pressed="false">Sustain</button>
+        <button class="piano__close" id="piano-close" type="button" aria-label="关闭钢琴">×</button>
+      </div>
+    </div>
+    <div class="piano__scroller">
+      <div class="piano__keys" id="piano-keys"></div>
     </div>
   </div>
-  <div class="piano__scroller">
-    <div class="piano__keys" id="piano-keys"></div>
-  </div>
-  <p class="piano__hint">Z–M / Q–U 弹奏 · 空格或 Shift 延音 · Ctrl + ← → 换八度 · Esc 关闭</p>
 </div>
 
 <script src="assets/js/main.js" defer></script>

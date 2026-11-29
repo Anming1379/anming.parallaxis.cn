@@ -1354,13 +1354,23 @@ html.has-cursor .cursor.is-down {
 }
 
 /* --------------------------------------------------------------------------
-   12. 钢琴
+   12. 钢琴（书签 + 抽屉键盘，整体一起滑动）
    -------------------------------------------------------------------------- */
-.piano-tab {
+.piano-dock {
   position: fixed;
   right: 0;
   top: 44%;
-  z-index: 86;
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  transform: translate(calc(100% - 32px), -50%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.28, 1);
+  will-change: transform;
+}
+.piano-dock.is-open { transform: translate(0, -50%); }
+
+.piano-tab {
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1371,7 +1381,6 @@ html.has-cursor .cursor.is-down {
   border: 1px solid var(--line);
   border-right: 0;
   color: var(--ink-3);
-  transform: translateY(-50%);
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease),
     border-color 0.3s var(--ease);
 }
@@ -1379,7 +1388,7 @@ html.has-cursor .cursor.is-down {
   color: var(--c1);
   border-color: color-mix(in srgb, var(--c1) 38%, var(--line));
 }
-.piano-tab.is-open {
+.piano-dock.is-open .piano-tab {
   color: var(--c1);
   background: color-mix(in srgb, var(--c1) 7%, var(--paper-2));
   border-color: color-mix(in srgb, var(--c1) 38%, var(--line));
@@ -1392,7 +1401,8 @@ html.has-cursor .cursor.is-down {
   mask: var(--star) center / contain no-repeat;
   transition: transform 0.45s var(--ease);
 }
-.piano-tab:hover .piano-tab__star { transform: rotate(45deg); }
+.piano-tab:hover .piano-tab__star,
+.piano-dock.is-open .piano-tab__star { transform: rotate(45deg); }
 .piano-tab__txt {
   writing-mode: vertical-rl;
   font-family: var(--font-mono);
@@ -1401,25 +1411,23 @@ html.has-cursor .cursor.is-down {
 }
 
 .piano {
-  position: fixed;
-  right: 32px;
-  top: 44%;
-  z-index: 85;
-  width: min(960px, calc(100vw - 64px));
+  width: min(880px, calc(100vw - 64px));
   padding: 12px 14px 10px;
   background: var(--paper);
   border: 1px solid var(--line);
+  border-right: 0;
   box-shadow: -30px 12px 70px rgba(10, 6, 24, 0.16);
-  transform: translate(calc(100% + 48px), -50%);
-  pointer-events: none;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.28, 1);
-  will-change: transform;
+  visibility: hidden;
+  transition: visibility 0s 0.62s;
 }
-.piano.is-open {
-  transform: translate(0, -50%);
-  pointer-events: auto;
+.piano-dock.is-open .piano {
+  visibility: visible;
+  transition: visibility 0s 0s;
 }
 [data-theme="dark"] .piano { box-shadow: -30px 12px 70px rgba(0, 0, 0, 0.5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .piano { box-shadow: -30px 12px 70px rgba(0, 0, 0, 0.5); }
+}
 
 .piano__bar {
   display: flex;
@@ -1507,7 +1515,7 @@ html.has-cursor .cursor.is-down {
 }
 .piano__keys {
   position: relative;
-  height: 132px;
+  height: 190px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -1553,7 +1561,7 @@ html.has-cursor .cursor.is-down {
   transform: translateY(3px);
 }
 .pkey--b {
-  height: 61%;
+  height: 62%;
   background: var(--key-b);
   z-index: 2;
   border-radius: 0 0 2px 2px;
@@ -1571,22 +1579,13 @@ html.has-cursor .cursor.is-down {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 6px;
+  bottom: 7px;
   text-align: center;
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.04em;
   color: var(--key-text);
   pointer-events: none;
-}
-
-.piano__hint {
-  margin-top: 9px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
-  color: var(--ink-3);
-  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -1704,23 +1703,18 @@ html.has-cursor .cursor.is-down {
   .works-grid { grid-template-columns: 1fr; gap: 34px; }
   .work__dots { opacity: 0.7; }
 
+  .piano-dock { top: 42%; transform: translate(calc(100% - 27px), -50%); }
   .piano-tab { width: 27px; padding: 11px 0 12px; }
   .piano-tab__txt { font-size: 8px; letter-spacing: 0.2em; }
   .piano-tab__star { width: 10px; height: 10px; }
-  .piano {
-    right: 27px;
-    top: 42%;
-    width: calc(100vw - 27px - 10px);
-    padding: 9px 9px 7px;
-  }
+  .piano { width: calc(100vw - 27px - 16px); padding: 9px 9px 7px; }
   .piano__bar { padding-bottom: 8px; gap: 8px; }
   .piano__tag { font-size: 11px; }
   .piano__tag em { display: none; }
   .piano__range { min-width: 60px; font-size: 9px; letter-spacing: 0.06em; }
   .piano__pedal { padding: 0 7px; letter-spacing: 0.08em; }
   .piano__btn, .piano__close { width: 24px; height: 24px; }
-  .piano__keys { height: 104px; }
-  .piano__hint { margin-top: 7px; font-size: 8px; letter-spacing: 0.02em; }
+  .piano__keys { height: 110px; }
 
   .links__row {
     grid-template-columns: 104px minmax(0, 1fr) auto;
