@@ -73,6 +73,9 @@
     var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
 
+    /* 钢琴打开时，单独的 T 让给琴键；Ctrl 组合键仍然可以换主题 */
+    if (root.getAttribute('data-piano') === 'open' && !e.ctrlKey && !e.altKey) return;
+
     var key = (e.key || '').toLowerCase();
     if (key !== 't') return;
 
@@ -652,6 +655,7 @@
 
     document.addEventListener('pointerdown', function (e) {
       if (reduced()) return;
+      if (e.target && e.target.closest && e.target.closest('.piano, .piano-tab')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       ripples.push({ x: e.clientX, y: e.clientY, t: performance.now(), parts: makeBurst(), scale: 0.85 + Math.random() * 0.3 });
       if (!running) start();

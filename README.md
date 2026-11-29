@@ -8,6 +8,8 @@
 index.html            页面结构与文案
 assets/css/style.css  设计 token、网格、组件、动效
 assets/js/main.js     主题、视差、粒子、进场、光标、复制
+assets/js/piano.js    右边的钢琴书签 + 浮动键盘
+assets/piano/         C3 / C4 / C5 / C6 四个 ogg 采样（共约 0.7MB，打开钢琴时才加载）
 assets/font/          Urbanist（27.8KB）+ Lekton（9.2/9.4KB）+ Material Symbols 子集（5.8KB）
 assets/img/           图标、分享图
 CNAME                 GitHub Pages 自定义域名
@@ -58,6 +60,22 @@ LICENSE               MIT
   流式布局，iframe 直接 `width: 100%` 铺满这一栏，不缩放不裁切，高 360；
   高度要在 CSS 的 `height` 和 `src` 里的 `height=` 两处一起改（否则会被玩家
   自己的列表裁掉）。暗色下会压到 0.88 亮度。换歌单改 `src` 里的 `id`。
+- **钢琴**：屏幕右边那个竖着的小书签，点了会从底部浮出键盘（`index.html` 搜
+  `piano-tab`）。整套逻辑在 `assets/js/piano.js`：
+
+```text
+音色        assets/piano/C3.ogg、C4、C5、C6 四个采样
+移调        其余音按最近的 C 用 playbackRate 变调，不额外占体积
+显示        三个八度（21 白键 + 15 黑键），默认 C4，范围 0–7 八度
+键位        Z X C V B N M / S D G H J 是低八度；Q 2 W 3 E R 5 T 6 Y 7 U I 9 O 0 P [ = ] \ 往高走
+踏板        按住空格或 Shift 延音，也可以点 SUSTAIN 锁定
+换八度      控件上的 - / +，或 Ctrl + ← →、Ctrl + ↑ ↓、Shift + ← →
+关闭        Esc、右上角 ×，或再点一次书签
+```
+
+  换音色：往 `assets/piano/` 里放新的 `C3.ogg` 等同名文件即可（保持文件名），
+  或者改 `piano.js` 顶部的 `SAMPLE_NOTES` / `SAMPLE_FILES` 两张表。
+  音量、混响在 `ensureCtx()` 里（`master.gain` 和 `wet.gain`）。
 - **可点击的高亮文字**：给 `<a>` 加 `class="hl-link"`，默认取区块色做
   文字 + 下半截一道荧光笔，悬停整块点亮并出现右上箭头：
 
