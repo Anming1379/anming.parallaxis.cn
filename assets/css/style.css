@@ -1354,36 +1354,48 @@ html.has-cursor .cursor.is-down {
 }
 
 /* --------------------------------------------------------------------------
-   12. 钢琴（书签 + 抽屉键盘，整体一起滑动）
+   12. 钢琴（书签是抽屉前脸，键盘从它右边一点点展开）
    -------------------------------------------------------------------------- */
 .piano-dock {
+  --tab-w: 32px;
+  --piano-w: min(720px, calc(100vw - 64px));
+  --piano-dur: 0.55s;
+  --piano-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
   position: fixed;
   right: 0;
   top: 44%;
   z-index: 85;
   display: flex;
   align-items: center;
-  transform: translate(calc(100% - 32px), -50%);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.28, 1);
-  will-change: transform;
+  width: calc(var(--piano-w) + var(--tab-w));
+  transform: translateY(-50%);
+  /* 收起来时整块面板还在屏幕上（只是被 clip 掉了），别挡住底下的内容 */
+  pointer-events: none;
 }
-.piano-dock.is-open { transform: translate(0, -50%); }
+.piano-dock .piano-tab,
+.piano-dock .piano { pointer-events: auto; }
 
+/* 收起时贴屏幕右边，拉开时一直咬住琴键露出来的那条边 */
 .piano-tab {
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 9px;
-  width: 32px;
+  width: var(--tab-w);
   padding: 13px 0 15px;
   background: var(--paper-2);
   border: 1px solid var(--line);
   border-right: 0;
   color: var(--ink-3);
-  transition: background-color 0.3s var(--ease), color 0.3s var(--ease),
+  box-shadow: -14px 0 34px -14px rgba(10, 6, 24, 0.32);
+  transform: translateX(var(--piano-w));
+  transition: transform var(--piano-dur) var(--piano-ease),
+    background-color 0.3s var(--ease), color 0.3s var(--ease),
     border-color 0.3s var(--ease);
 }
+.piano-dock.is-open .piano-tab { transform: translateX(0); }
 .piano-tab:hover {
   color: var(--c1);
   border-color: color-mix(in srgb, var(--c1) 38%, var(--line));
@@ -1399,7 +1411,7 @@ html.has-cursor .cursor.is-down {
   background: currentColor;
   -webkit-mask: var(--star) center / contain no-repeat;
   mask: var(--star) center / contain no-repeat;
-  transition: transform 0.45s var(--ease);
+  transition: transform 0.5s var(--piano-ease);
 }
 .piano-tab:hover .piano-tab__star,
 .piano-dock.is-open .piano-tab__star { transform: rotate(45deg); }
@@ -1410,23 +1422,27 @@ html.has-cursor .cursor.is-down {
   letter-spacing: 0.26em;
 }
 
+/* 键盘本身不位移，只在右边缘被"揭开"：clip 的左交点 = 书签右边缘 */
 .piano {
-  width: min(880px, calc(100vw - 64px));
+  flex: none;
+  width: var(--piano-w);
   padding: 12px 14px 10px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-right: 0;
-  box-shadow: -30px 12px 70px rgba(10, 6, 24, 0.16);
+  clip-path: inset(0 0 0 100%);
   visibility: hidden;
-  transition: visibility 0s 0.62s;
+  transition: clip-path var(--piano-dur) var(--piano-ease),
+    visibility 0s var(--piano-dur);
 }
 .piano-dock.is-open .piano {
+  clip-path: inset(0 0 0 0);
   visibility: visible;
-  transition: visibility 0s 0s;
+  transition: clip-path var(--piano-dur) var(--piano-ease),
+    visibility 0s 0s;
 }
-[data-theme="dark"] .piano { box-shadow: -30px 12px 70px rgba(0, 0, 0, 0.5); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .piano { box-shadow: -30px 12px 70px rgba(0, 0, 0, 0.5); }
+@media (prefers-reduced-motion: reduce) {
+  .piano-dock { --piano-dur: 0.001s; }
 }
 
 .piano__bar {
@@ -1703,11 +1719,11 @@ html.has-cursor .cursor.is-down {
   .works-grid { grid-template-columns: 1fr; gap: 34px; }
   .work__dots { opacity: 0.7; }
 
-  .piano-dock { top: 42%; transform: translate(calc(100% - 27px), -50%); }
-  .piano-tab { width: 27px; padding: 11px 0 12px; }
+  .piano-dock { top: 42%; --tab-w: 27px; --piano-w: calc(100vw - 27px - 16px); }
+  .piano-tab { padding: 11px 0 12px; }
   .piano-tab__txt { font-size: 8px; letter-spacing: 0.2em; }
   .piano-tab__star { width: 10px; height: 10px; }
-  .piano { width: calc(100vw - 27px - 16px); padding: 9px 9px 7px; }
+  .piano { padding: 9px 9px 7px; }
   .piano__bar { padding-bottom: 8px; gap: 8px; }
   .piano__tag { font-size: 11px; }
   .piano__tag em { display: none; }
