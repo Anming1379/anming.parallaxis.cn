@@ -17,16 +17,31 @@ LICENSE               MIT
 ## 改内容
 
 - **文案**：全部在 `index.html` 里，中文直接改。
-- **作品**：搜 `work__cover`，把占位块换成真实封面：
+- **作品**：现在是 6 个 GitHub 仓库卡片，整块可点。一张卡长这样：
 
 ```html
-<div class="work__cover">
-  <img src="assets/img/work-01.jpg" alt="作品标题 01" width="1280" height="720" loading="lazy" />
-</div>
+<li class="work" data-reveal>
+  <a class="work__link" href="https://github.com/Anming1379/ALambda-Midi"
+     target="_blank" rel="noopener">
+    <div class="work__cover">
+      <span class="work__dots" aria-hidden="true"></span>
+      <span class="work__mark">01</span>          <!-- 左上编号 -->
+      <span class="work__glyph" aria-hidden="true">M</span>  <!-- 右下描边大字 -->
+      <span class="work__kind">C# · MIDI PLAYER</span>       <!-- 左下小字 -->
+    </div>
+    <div class="work__info">
+      <span class="work__row"><span class="work__year">2026</span>
+        <i class="icon icon--out work__arrow" aria-hidden="true"></i></span>
+      <span class="work__title">ALambda Midi</span>
+      <span class="work__desc">一句话介绍。</span>
+    </div>
+  </a>
+</li>
 ```
 
-  想让人点进去，把外层 `<div class="work">` 里的内容包一层
-  `<a class="work__link" href="作品链接" target="_blank" rel="noopener">`。
+  封面是纯 CSS 生成的：点阵纹理 + 右下角一个描边大写字母，想换成真实截图，
+  在 `.work__cover` 里放 `<img>` 即可，字号和位置都不影响。
+  卡片的颜色跟着 03 区块的 `--accent`（墨绿）走。
 - **介绍章节**：搜 `chapter__ph`，把里面的占位三件套（`chapter__ph-label` /
   `chapter__dots` / `chapter__num`）换成一张图：
 
@@ -43,6 +58,15 @@ LICENSE               MIT
   流式布局，iframe 直接 `width: 100%` 铺满这一栏，不缩放不裁切，高 360；
   高度要在 CSS 的 `height` 和 `src` 里的 `height=` 两处一起改（否则会被玩家
   自己的列表裁掉）。暗色下会压到 0.88 亮度。换歌单改 `src` 里的 `id`。
+- **可点击的高亮文字**：给 `<a>` 加 `class="hl-link"`，默认取区块色做
+  文字 + 下半截一道荧光笔，悬停整块点亮并出现右上箭头：
+
+```html
+在 <a class="hl-link" href="https://github.com/Anming1379" target="_blank"
+  rel="noopener">Github</a>，桉还用 AI 开发了很多程序。
+```
+
+  它用 `--accent` 取色，也能局部覆盖：`style="--hl: var(--c3)"`。
 - **头像**：`index.html` 里搜 `qlogo`，链接里的 `s=160` / `s=640` 就是尺寸，
   改成 `s=100` 或 `s=40` 更省流量。
 - **颜色**：只改 `style.css` 第 1 节的 token。亮色在 `:root`，暗色在

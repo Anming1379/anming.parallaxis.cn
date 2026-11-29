@@ -74,6 +74,9 @@
   --brand-bili: #fb7299;
   --player-filter: none;
 
+  /* 右上箭头（可点击高亮文字用） */
+  --arrow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%2019L19%205M8%205h11v11'%20fill='none'%20stroke='%23000'%20stroke-width='2.4'%20stroke-linecap='square'/%3E%3C/svg%3E");
+
   /* 四角星（用于所有装饰小方块） */
   --star: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%200C12.9%207.9%2016.1%2011.1%2024%2012C16.1%2012.9%2012.9%2016.1%2012%2024C11.1%2016.1%207.9%2012.9%200%2012C7.9%2011.1%2011.1%207.9%2012%200Z'/%3E%3C/svg%3E");
 
@@ -186,6 +189,34 @@ h1, h2, h3, p, dl, dd, figure, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 
 a { color: inherit; text-decoration: none; }
+
+/* 可点击的高亮文字：平时像被荧光笔划了一道，悬停整块点亮 + 右上箭头 */
+.hl-link {
+  --hl: var(--accent, var(--c1));
+  color: color-mix(in srgb, var(--hl) 76%, var(--ink) 24%);
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: inset 0 -0.36em 0 color-mix(in srgb, var(--hl) 15%, transparent);
+  transition: box-shadow 0.35s var(--ease), color 0.3s var(--ease);
+}
+.hl-link::after {
+  content: "";
+  display: inline-block;
+  width: 0.52em;
+  height: 0.52em;
+  margin-left: 0.22em;
+  background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+  transform: translateY(0.02em);
+  transition: transform 0.3s var(--ease);
+}
+.hl-link:hover {
+  color: var(--hl);
+  box-shadow: inset 0 -1.2em 0 color-mix(in srgb, var(--hl) 24%, transparent);
+}
+.hl-link:hover::after { transform: translate(0.1em, -0.12em); }
+.hl-link:focus-visible { outline: 2px solid var(--hl); outline-offset: 3px; }
 
 img { max-width: 100%; height: auto; }
 
@@ -817,6 +848,15 @@ main,
 }
 
 .work { position: relative; }
+.work__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.work__link:focus-visible {
+  outline: 2px solid var(--accent, var(--c1));
+  outline-offset: 8px;
+}
 
 .work__cover {
   position: relative;
@@ -858,6 +898,35 @@ main,
   text-transform: uppercase;
   color: var(--ink-3);
 }
+
+.work__glyph {
+  position: absolute;
+  right: 16px; bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: clamp(56px, 6.6vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--accent, var(--c1)) 10%, transparent);
+  -webkit-text-stroke: 1px var(--accent, var(--c1));
+  opacity: 0.5;
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+  pointer-events: none;
+  user-select: none;
+}
+.work:hover .work__glyph { opacity: 0.85; transform: translateY(-4px); }
+
+.work__kind {
+  position: absolute;
+  left: 14px; bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 0.4s var(--ease);
+}
+.work:hover .work__kind { color: var(--accent, var(--c1)); }
 
 .work__mark {
   position: absolute;
