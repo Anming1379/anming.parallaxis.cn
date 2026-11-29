@@ -377,6 +377,19 @@
 
     window.addEventListener('pointerdown', function () { cursor.classList.add('is-down'); }, { passive: true });
     window.addEventListener('pointerup', function () { cursor.classList.remove('is-down'); }, { passive: true });
+
+    /* 指针离开窗口 / 窗口失焦 / 标签页切走：星星淡出；回来再淡入 */
+    function hideStar() { cursor.classList.add('is-away'); }
+    function showStar() { cursor.classList.remove('is-away'); }
+
+    document.documentElement.addEventListener('pointerleave', hideStar);
+    document.documentElement.addEventListener('pointerenter', showStar);
+    window.addEventListener('blur', hideStar);
+    window.addEventListener('focus', showStar);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') hideStar();
+      else showStar();
+    });
   }
 
   /* ---------------------------------------------------------------------

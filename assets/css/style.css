@@ -1338,9 +1338,12 @@ html.has-cursor .cursor {
   pointer-events: none;
   z-index: 9999;
   transition: width 0.18s var(--ease), height 0.18s var(--ease),
-    margin 0.18s var(--ease), background-color 0.18s var(--ease);
+    margin 0.18s var(--ease), background-color 0.18s var(--ease),
+    opacity 0.18s linear;
   will-change: transform;
 }
+/* 指针离开窗口 / 切走标签页时收起来，别让它僵在屏幕边上 */
+html.has-cursor .cursor.is-away { opacity: 0; }
 /* 悬停到可点的东西上：星星放大。
    不要在这里加 rotate —— fixed + mix-blend-mode + rotate 会让它画到别的位置去 */
 html.has-cursor .cursor.is-hover {
