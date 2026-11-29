@@ -53,9 +53,14 @@
     voices: {},
     sustain: {},
     els: {},
+    octEl: null,
     held: {},
     pointers: {}
   };
+
+  function reduced() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
 
   /* 当前窗口里的音高（只用于画键盘） */
   function midiOf(offset) { return (state.base + 1) * 12 + offset; }
@@ -92,7 +97,8 @@
         blacks[i].note + '" style="left:' + (blacks[i].x - bw / 2) + '%;width:' + bw + '%"></button>';
     }
 
-    keysEl.innerHTML = html;
+    keysEl.innerHTML = '<div class="piano__oct">' + html + '</div>';
+    state.octEl = keysEl.firstElementChild;
 
     state.els = {};
     var all = keysEl.querySelectorAll('[data-note]');
@@ -331,11 +337,26 @@
   }
 
   /* ------------------------------------------------------------- 八度 / 开关 */
+  /* 换八度：新的一排从"来的方向"滑进来（往高走 = 从右边进） */
+  function slideOctave(dir) {
+    var el = state.octEl;
+    if (!el || !el.animate || reduced()) return;
+    var d = Math.round(el.offsetWidth * 0.42) * (dir > 0 ? 1 : -1);
+    el.animate(
+      [
+        { transform: 'translate3d(' + d + 'px,0,0)', opacity: 0.2 },
+        { transform: 'translate3d(0,0,0)', opacity: 1 }
+      ],
+      { duration: 260, easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)' }
+    );
+  }
+
   function changeOctave(dir) {
     var next = state.base + dir;
     if (next < 0 || next > 7) return;
     state.base = next;
     build();
+    slideOctave(dir);
   }
 
   function openPanel() {

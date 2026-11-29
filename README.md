@@ -77,8 +77,10 @@ LICENSE               MIT
             下排 Z S X D C V G B H N J M , L . ; /  →  C4 - E5
             上排 Q 2 W 3 E R 5 T 6 Y 7 U I 9 O 0 P  →  C5 - E6，再接 [ = ] \ 到 A6
 开合        书签滑到键盘左沿，键盘沿 clip-path 左边线揭开；收起时反过来
+按键        按下 0 秒点亮（.pkey::before 叠一层紫），松开 0.22s 渐隐
 踏板        按住空格或 Shift 延音，也可以点 SUSTAIN 锁定
-换八度      - / +、Ctrl + ← →、Ctrl + ↑ ↓、Shift + ← → 只移动窗口，不改键位
+换八度      - / +、Ctrl + ← →、Ctrl + ↑ ↓、Shift + ← →；只移动窗口不改键位，
+            整排琴键会从"来的方向"滑进来（260ms，WAAPI）
 缓存        首次打开下载并写进 Cache Storage（anming-piano-v1），之后走缓存；
             缓存解不开就删掉那一份静默重下，不会卡住
 关闭        Esc、×，或再点一次书签

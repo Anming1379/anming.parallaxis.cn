@@ -1338,15 +1338,14 @@ html.has-cursor .cursor {
   pointer-events: none;
   z-index: 9999;
   transition: width 0.18s var(--ease), height 0.18s var(--ease),
-    margin 0.18s var(--ease), rotate 0.28s var(--ease),
-    background-color 0.18s var(--ease);
+    margin 0.18s var(--ease), background-color 0.18s var(--ease);
   will-change: transform;
 }
-/* 悬停到可点的东西上：星星放大 + 转 45°，不再换成会被 mask 吃掉的一圈细边 */
+/* 悬停到可点的东西上：星星放大。
+   不要在这里加 rotate —— fixed + mix-blend-mode + rotate 会让它画到别的位置去 */
 html.has-cursor .cursor.is-hover {
   width: 30px; height: 30px;
   margin: -15px 0 0 -15px;
-  rotate: 45deg;
 }
 html.has-cursor .cursor.is-down {
   width: 22px; height: 22px;
@@ -1532,10 +1531,13 @@ html.has-cursor .cursor.is-down {
 .piano__keys {
   position: relative;
   height: 190px;
+  overflow: hidden;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
+/* 换八度时整排琴键从来的方向滑进来 */
+.piano__oct { position: absolute; inset: 0; }
 .piano__keys::after {
   content: "";
   position: absolute;
@@ -1560,6 +1562,30 @@ html.has-cursor .cursor.is-down {
   outline: 0;
   -webkit-tap-highlight-color: transparent;
 }
+/* 按下色是盖在琴键上的一层：按下 0 秒点亮，松开 0.22s 渐隐 */
+.pkey::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s linear;
+}
+.pkey.is-down::before {
+  opacity: 1;
+  transition-duration: 0s;
+}
+.pkey--w::before {
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--c1) 70%, var(--key-top)) 0%,
+    var(--c1) 48%);
+  box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--c1) 55%, #000);
+}
+.pkey--b::before {
+  background: var(--c1);
+  box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--c1) 55%, #000);
+}
 .pkey--w {
   bottom: 0;
   height: 100%;
@@ -1569,32 +1595,23 @@ html.has-cursor .cursor.is-down {
   border-bottom: 1px solid var(--key-line);
   box-shadow: inset 0 -16px 18px -20px rgba(21, 18, 29, 0.45);
   z-index: 1;
-  /* 颜色不参与过渡：按下就是按下，中间不经过任何别的颜色 */
-  transition: transform 0.06s linear, box-shadow 0.06s linear;
+  transition: transform 0.06s linear;
 }
-.pkey--w.is-down {
-  background-image: linear-gradient(180deg,
-    color-mix(in srgb, var(--c1) 70%, var(--key-top)) 0%,
-    var(--c1) 48%);
-  box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--c1) 55%, #000),
-    inset 0 -20px 20px -22px rgba(21, 18, 29, 0.5);
-  transform: translateY(3px);
+.pkey--w.is-down { transform: translateY(3px); }
+.pkey__lab { transition: color 0.22s linear; }
+.pkey.is-down .pkey__lab {
+  color: rgba(255, 255, 255, 0.8);
+  transition-duration: 0s;
 }
-.pkey--w.is-down .pkey__lab { color: rgba(255, 255, 255, 0.8); }
 .pkey--b {
   height: 62%;
   background: var(--key-b);
   z-index: 2;
   border-radius: 0 0 2px 2px;
   box-shadow: 0 4px 8px -2px rgba(10, 6, 24, 0.38);
-  transition: transform 0.06s linear, box-shadow 0.06s linear;
+  transition: transform 0.06s linear;
 }
-.pkey--b.is-down {
-  background: var(--c1);
-  box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--c1) 55%, #000),
-    0 2px 4px -2px rgba(10, 6, 24, 0.5);
-  transform: translateY(3px);
-}
+.pkey--b.is-down { transform: translateY(3px); }
 .pkey__lab {
   position: absolute;
   left: 0;
