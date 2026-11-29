@@ -73,17 +73,23 @@
     var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
 
-    /* 钢琴打开时，单独的 T 让给琴键；Ctrl 组合键仍然可以换主题 */
-    if (root.getAttribute('data-piano') === 'open' && !e.ctrlKey && !e.altKey) return;
-
     var key = (e.key || '').toLowerCase();
-    if (key !== 't') return;
 
-    /* Ctrl+T 在多数浏览器被占用，拦不住；Ctrl+Alt+T 与单独 T 一定有效 */
-    if (e.ctrlKey && e.altKey) {
+    /* Shift + A：换主题。A 不在琴键映射里，钢琴开着也不会抢音 */
+    if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey &&
+        (e.code === 'KeyA' || key === 'a')) {
       e.preventDefault();
       toggleTheme(e);
-    } else if (e.ctrlKey && !e.metaKey) {
+      return;
+    }
+
+    /* 钢琴打开时，单独的 T 让给琴键；Ctrl / Alt 组合键仍然可以换主题 */
+    if (root.getAttribute('data-piano') === 'open' && !e.ctrlKey && !e.altKey) return;
+
+    if (key !== 't') return;
+
+    /* Ctrl+Alt+T 与单独 T 一定有效；Ctrl+T 被浏览器占用来开新标签页 */
+    if (e.ctrlKey && e.altKey) {
       e.preventDefault();
       toggleTheme(e);
     } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
